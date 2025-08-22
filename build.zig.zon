@@ -1,0 +1,12 @@
+.{
+    .name = .jsoncpp,
+    .version = "0.0.0",
+    .fingerprint = 0xca2caea599bfdeaa,
+    .minimum_zig_version = "0.14.1",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
