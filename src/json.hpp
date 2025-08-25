@@ -3,11 +3,8 @@
 #include <json/value.h>
 
 class json {
-private:
-  Json::Value object;
-
 public:
-  void add(const char *key, int value);
-  void remove(const char *key);
-  int get(const char *key);
+  void add(Json::Value *object, const char *key, int value);
+  void remove(Json::Value *object, const char *key);
+  int get(Json::Value *object, const char *key);
 };
