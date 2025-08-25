@@ -14,6 +14,11 @@ pub fn build(b: *std.Build) void {
         .root_module = exe_mod,
     });
 
+    exe.addIncludePath(b.path("src"));
+    exe.addCSourceFile(.{
+        .file = b.path("src/json.cpp"),
+    });
+
     b.installArtifact(exe);
     exe.linkLibCpp();
     exe.linkSystemLibrary("jsoncpp");

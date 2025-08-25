@@ -1,10 +1,16 @@
 const std = @import("std");
 
+const c = @cImport({
+    @cInclude("json.h");
+});
+
 pub fn main() !void {
-    std.debug.print("All your {s} are belong to us.\n", .{"codebase"});
-    const stdout_file = std.io.getStdOut().writer();
-    var bw = std.io.bufferedWriter(stdout_file);
-    const stdout = bw.writer();
-    try stdout.print("Run `zig build test` to run the tests.\n", .{});
-    try bw.flush();
+    const j = c.json_new();
+    defer c.json_free(j);
+    c.json_add(j, "hello", 1);
+    std.debug.print("hello: {d}\n", .{c.json_get(j, "hello")});
+    c.json_add(j, "hello", 64);
+    std.debug.print("hello: {d}\n", .{c.json_get(j, "hello")});
+    c.json_remove(j, "hello");
+    std.debug.print("hello: {d}\n", .{c.json_get(j, "hello")});
 }
